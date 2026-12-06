@@ -7,7 +7,6 @@
     android:orientation="vertical"
     tools:orientation="vertical">
 
-    <!-- Top Metadata / Scrim (Hidden by default, shows on pause) -->
     <FrameLayout
         android:id="@+id/player_metadata_scrim"
         android:layout_width="640dp"
@@ -157,7 +156,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <!-- Top Header (Back button) -->
             <FrameLayout
                 android:id="@+id/player_top_holder"
                 android:layout_width="match_parent"
@@ -193,7 +191,6 @@
                         android:visibility="gone"
                         tools:text="HEVC" />
 
-                    <!-- Title is moved to bottom bar, hidden here -->
                     <LinearLayout
                         android:id="@+id/player_video_title_holder"
                         android:layout_width="match_parent"
@@ -295,7 +292,6 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:visibility="visible" />
 
-            <!-- CENTER MENU: Hidden, but kept for the code to function -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/player_center_menu"
                 android:layout_width="match_parent"
@@ -329,7 +325,6 @@
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Skip Intro Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/skip_chapter_button"
                 style="@style/NiceButton"
@@ -349,7 +344,6 @@
                 app:strokeWidth="1dp"
                 tools:text="Skip Opening" />
 
-            <!-- Hidden old bottom controls (required for app not to crash) -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="0dp"
@@ -362,9 +356,7 @@
                 <ImageButton android:id="@id/exo_pause" android:layout_width="0dp" android:layout_height="0dp"/>
             </LinearLayout>
 
-            <!-- ======================================================= -->
-            <!-- NEW BOTTOM BAR MATCHING YOUR SCREENSHOT EXACTLY         -->
-            <!-- ======================================================= -->
+            <!-- BOTTOM BAR -->
             <LinearLayout
                 android:id="@+id/bottom_player_bar"
                 android:layout_width="match_parent"
@@ -374,7 +366,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
-                <!-- 1. THE RED SEEK BAR -->
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/player_video_bar"
                     android:layout_width="match_parent"
@@ -383,7 +374,6 @@
                     android:layoutDirection="ltr"
                     android:orientation="horizontal">
 
-                    <!-- Hidden text required by app (we place time manually below) -->
                     <TextView android:id="@id/exo_position" android:layout_width="0dp" android:layout_height="0dp" android:visibility="invisible"/>
                     <TextView android:id="@id/exo_duration" android:layout_width="0dp" android:layout_height="0dp" android:visibility="invisible"/>
                     <TextView android:id="@+id/time_live" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
@@ -400,7 +390,6 @@
                             android:layout_height="match_parent" />
                     </FrameLayout>
 
-                    <!-- Red Netflix Seek Bar -->
                     <com.lagradost.cloudstream3.ui.player.live.LivePreviewTimeBar
                         android:id="@id/exo_progress"
                         android:layout_width="match_parent"
@@ -414,7 +403,6 @@
                         app:unplayed_color="#66FFFFFF" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <!-- 2. BOTTOM ICONS ROW -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -423,14 +411,12 @@
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp">
 
-                    <!-- LEFT SIDE: Play, Rewind, Forward, Time -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <!-- PLAY/PAUSE -->
                         <ImageView
                             android:id="@+id/player_pause_play"
                             android:layout_width="40dp"
@@ -440,7 +426,6 @@
                             android:src="@drawable/ic_baseline_play_arrow_24"
                             app:tint="@color/white" />
 
-                        <!-- REWIND 10s -->
                         <ImageButton
                             android:id="@+id/player_rew"
                             android:layout_width="40dp"
@@ -452,7 +437,6 @@
                             android:src="@drawable/netflix_skip_forward"
                             app:tint="@color/white" />
 
-                        <!-- FORWARD 10s -->
                         <ImageButton
                             android:id="@+id/player_ffwd"
                             android:layout_width="40dp"
@@ -463,18 +447,15 @@
                             android:src="@drawable/netflix_skip_forward"
                             app:tint="@color/white" />
 
-                        <!-- Hidden texts from center menu moved here -->
                         <TextView android:id="@+id/exo_rew_text_holder" android:layout_width="0dp" android:layout_height="0dp"/>
                         <TextView android:id="@+id/exo_ffwd_text_holder" android:layout_width="0dp" android:layout_height="0dp"/>
 
-                        <!-- TIME (00:19 / 46:47) -->
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
-                            <!-- We bind these same IDs to show the time here -->
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -498,7 +479,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- CENTER SIDE: The White Pill Title -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -523,14 +503,12 @@
                             tools:text="S1 • E1 Akka - The Sisterhood" />
                     </LinearLayout>
 
-                    <!-- RIGHT SIDE: Settings Icons -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <!-- HIDDEN: All the old CloudStream scrolling buttons (so it doesn't crash) -->
                         <HorizontalScrollView
                             android:id="@+id/player_controls_scroll"
                             android:layout_width="0dp"
@@ -549,7 +527,7 @@
                             </LinearLayout>
                         </HorizontalScrollView>
 
-                        <!-- AUDIO & SUBTITLES (Speech Bubble) -->
+                        <!-- FIXED: Using existing CloudStream icons so the build succeeds -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/player_tracks_btt"
                             style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -559,12 +537,11 @@
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:padding="8dp"
-                            app:icon="@drawable/ic_baseline_comment_24"
+                            app:icon="@drawable/ic_baseline_equalizer_24"
                             app:iconGravity="textStart"
                             app:iconPadding="0dp"
                             app:iconTint="@color/white" />
 
-                        <!-- CC (Closed Captions) -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/player_subtitle_offset_btt"
                             style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -574,12 +551,11 @@
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:padding="8dp"
-                            app:icon="@drawable/ic_baseline_closed_caption_24"
+                            app:icon="@drawable/ic_outline_subtitles_24"
                             app:iconGravity="textStart"
                             app:iconPadding="0dp"
                             app:iconTint="@color/white" />
 
-                        <!-- SETTINGS GEAR (Speed & Quality) -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/player_speed_btt"
                             style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -589,12 +565,11 @@
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:padding="8dp"
-                            app:icon="@drawable/ic_baseline_settings_24"
+                            app:icon="@drawable/ic_baseline_speed_24"
                             app:iconGravity="textStart"
                             app:iconPadding="0dp"
                             app:iconTint="@color/white" />
 
-                        <!-- FULLSCREEN ICON -->
                         <ImageView
                             android:layout_width="40dp"
                             android:layout_height="40dp"
@@ -608,7 +583,6 @@
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- Hidden volume/brightness sliders -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="0dp"
